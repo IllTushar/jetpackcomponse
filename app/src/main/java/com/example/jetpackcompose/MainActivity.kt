@@ -23,12 +23,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            Column {
-                Text(text = "RecyclerView Implemented")
-                Spacer(modifier = Modifier.padding(top = 5.dp))
-                RecyclerView()
-            }
-
+            recyclerView()
         }
     }
 }
