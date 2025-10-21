@@ -1,4 +1,4 @@
-package com.example.jetpackcompose
+package com.example.jetpackcompose.Screens
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
