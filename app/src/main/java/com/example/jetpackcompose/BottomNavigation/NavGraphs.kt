@@ -11,17 +11,23 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import com.example.jetpackcompose.uipackage.Home.screen.productList
+import com.example.jetpackcompose.uipackage.Home.screen.ProductList
+
+import com.example.jetpackcompose.uipackage.Home.viewmodel.product_view_model
 
 
 @Composable
-fun NavGraph(navController: NavHostController, modifier: Modifier) {
+fun NavGraph(
+    navController: NavHostController,
+    modifier: Modifier,
+    productViewModel: product_view_model
+) {
     NavHost(
         navController = navController,
         startDestination = "home",
         modifier = modifier
     ) {
-        composable("home") { HomeScreen() }
+        composable("home") { HomeScreen(productViewModel) }
         composable("wishlist") { WishListScreen() } // ✅ add this
         composable("setting") { SettingScreen() }
     }
@@ -49,7 +55,8 @@ fun WishListScreen() {
 
 
 @Composable
-fun HomeScreen() {
-    productList()
+fun HomeScreen(productViewModel: product_view_model) {
+    ProductList(productViewModel)
 }
+
 

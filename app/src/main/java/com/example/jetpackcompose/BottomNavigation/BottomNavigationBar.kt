@@ -1,6 +1,5 @@
 package com.example.jetpackcompose.BottomNavigation
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
@@ -10,7 +9,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -21,9 +19,10 @@ import androidx.navigation.NavGraph.Companion.findStartDestination
 
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.example.jetpackcompose.uipackage.Home.viewmodel.product_view_model
 
 @Composable
-fun MainScreen() {
+fun MainScreen(productViewModel: product_view_model) {
     val navController = rememberNavController()
     val items = rememberSaveable  {
         listOf(
@@ -68,7 +67,7 @@ fun MainScreen() {
             }
         }
     ) { innerPadding ->
-        NavGraph(navController, modifier = Modifier.padding(innerPadding))
+        NavGraph(navController, modifier = Modifier.padding(innerPadding),productViewModel)
     }
 }
 
